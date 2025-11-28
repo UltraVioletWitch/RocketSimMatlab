@@ -13,7 +13,7 @@ function [pos vel] = Kalman(z, u, test)
         H = [1, 0];
 
         Q = [0.01^2, 0; 0, 0.01^1];
-        R = 0.25^2;
+        R = 0.25;
 
         x = [0; 0];
         P = 1 * eye(2);
