@@ -19,7 +19,7 @@ function generateSensor(motor)
     while posData(i-1) > 0 && i < length(tAccel)
         j = find(t == tAccel(i));
 
-        accelData(i) = accel(j) + .01*randn;
+        accelData(i) = accel(j) + 0.01*randn;
         velData(i) = velData(i-1) + accelData(i)*acceldt;
         posData(i) = posData(i-1) + velData(i)*acceldt;
         i = i+1;

@@ -20,12 +20,14 @@ function [maxError avgError] = testKalman(motor, test)
 
         Xsaved(:, k) = [p v];
         j = find(t == tAlt(k));
-        sumError = sumError + abs((pos(j) - Xsaved(1, k)));
-        error = abs((pos(j) - Xsaved(1,k)));
-        avgError = (avgError * (k-1) + error) / k;
-        if error > maxError
-            maxError = error;
-            maxIndex = k;
+        if pos(j) > 0
+            sumError = sumError + abs((pos(j) - Xsaved(1, k)));
+            error = abs((pos(j) - Xsaved(1,k)));
+            avgError = (avgError * (k-1) + error) / k;
+            if error > maxError
+                maxError = error;
+                maxIndex = k;
+            end
         end
         Zsaved(k) = altData(k);
     end
